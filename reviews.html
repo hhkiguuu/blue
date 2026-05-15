@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | bluemoon.wtf</title>
+    <meta name="description" content="Customer reviews and testimonials for bluemoon.wtf products.">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-cms-extra.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #add8e6 !important;
+        --primary-dark: #87cefa !important;
+        --primary-light: #e0ffff !important;
+        --primary-alpha: rgba(173, 216, 230, 0.2) !important;
+        --text-primary: #add8e6 !important;
+        --bg-color: #0d1117 !important; /* Kept dark for contrast if needed, but primary is blue */
+        --card-bg: #161b22 !important;
+    }
+    .text-primary, .hs-line-red { color: #add8e6 !important; }
+    .btn-primary { background: #add8e6 !important; color: #000 !important; }
+    .btn-primary:hover { background: #87cefa !important; }
+    .hs-line-outline { -webkit-text-stroke: 1px #add8e6 !important; color: transparent !important; }
+    .fl-num { color: rgba(173, 216, 230, 0.3) !important; }
+</style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+
+    <!-- Navigation -->
+    <header class="fade-in visible">
+        <nav class="navbar glass-panel">
+            <a href="/" class="logo">
+                <img src="assets/logo.png" alt="bluemoon.wtf Logo" class="logo-image">
+            </a>
+            <div class="nav-links">
+                <a href="/"><i class="fas fa-house"></i> Home</a>
+                <a href="/products"><i class="fas fa-microchip"></i> Products</a>
+                <a href="/status"><i class="fas fa-circle-check"></i> Status</a>
+                <a href="/reviews" class="active"><i class="fas fa-thumbs-up"></i> Reviews</a>
+                <a href="/support"><i class="fas fa-comments"></i> Support</a>
+                <a href="https://bluemoonauth.wtf/" target="_blank" class="client-panel-btn">CLIENT PANEL <i class="fas fa-arrow-right arrow"></i></a>
+            </div>
+            <div class="nav-icons">
+                <a href="https://discord.gg/bluemoon" target="_blank" class="icon-btn" title="Discord">
+                    <i class="fab fa-discord" style="font-size: 18px;"></i>
+                </a>
+                <div class="icon-btn" id="cart-icon" style="position: relative; cursor: pointer;" title="Cart">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">local_mall</span>
+                    <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                </div>
+                <button class="hamburger-menu icon-btn" id="hamburger-menu" aria-label="Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="/" class="mobile-menu-link"><i class="fas fa-house"></i> Home</a>
+                <a href="/products" class="mobile-menu-link"><i class="fas fa-microchip"></i> Products</a>
+                <a href="/status" class="mobile-menu-link"><i class="fas fa-circle-check"></i> Status</a>
+                <a href="/reviews" class="mobile-menu-link"><i class="fas fa-thumbs-up"></i> Reviews</a>
+                <a href="/support" class="mobile-menu-link"><i class="fas fa-comments"></i> Support</a>
+                <a href="https://bluemoonauth.wtf/" target="_blank" class="mobile-menu-link client-panel-btn">CLIENT PANEL <i class="fas fa-arrow-right arrow"></i></a>
+                <a href="https://discord.gg/bluemoon" target="_blank" class="mobile-menu-link mobile-menu-discord">
+                    <i class="fab fa-discord"></i><span>Discord Server</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Reviews Hero -->
+    <section class="products-hero">
+        <div class="container">
+            <div class="products-hero-inner fade-in visible">
+                <div class="products-hero-left">
+                    <p class="fl-eyebrow">Testimonials</p>
+                    <h1 class="products-page-title">Customer <span class="text-primary">Reviews.</span></h1>
+                    <p class="products-hero-desc">What our customers are saying about bluemoon products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Grid -->
+    <section class="container" style="padding-bottom: 100px;">
+        <div class="reviews-grid">
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Got banned this morning, used the daily key and I was back same day. Works perfectly."</p>
+                <div class="review-card-footer">
+                    <strong>KronosX</strong>
+                    <span>Fortnite HWID Spoofer</span>
+                </div>
+            </div>
+
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Been using the lifetime spoofer for 3 months. Zero detections, zero issues. Best purchase I've made."</p>
+                <div class="review-card-footer">
+                    <strong>ShadowVeil</strong>
+                    <span>Fortnite Lifetime</span>
+                </div>
+            </div>
+
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Warzone HWID ban cleared in minutes. Cleaner than any other spoofer I've tried."</p>
+                <div class="review-card-footer">
+                    <strong>NightRaven</strong>
+                    <span>CoD HWID Spoofer</span>
+                </div>
+            </div>
+
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Daily key for a quick test — super smooth install. No issues at all."</p>
+                <div class="review-card-footer">
+                    <strong>Wraith</strong>
+                    <span>Fortnite Daily</span>
+                </div>
+            </div>
+
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Support team helped me set everything up in Discord within 10 minutes. Great service."</p>
+                <div class="review-card-footer">
+                    <strong>PhantomX</strong>
+                    <span>Perm Spoofer</span>
+                </div>
+            </div>
+
+            <div class="glass-panel review-card">
+                <div class="review-card-stars">★★★★★</div>
+                <p class="review-card-text">"Bought the weekly plan for CoD. Worked instantly, no restarts needed. Clean and fast."</p>
+                <div class="review-card-footer">
+                    <strong>AceViper</strong>
+                    <span>CoD Weekly</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-brand">
+                        <img src="assets/logo.png" alt="bluemoon.wtf" class="footer-logo">
+                    </div>
+                    <p class="footer-description">Premium game store with fast checkout, clear plans, and active support.</p>
+                    <div class="footer-social">
+                        <a href="https://discord.gg/bluemoon" target="_blank" class="social-link" aria-label="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/products">Products</a></li>
+                        <li><a href="/status">Status</a></li>
+                        <li><a href="/reviews">Reviews</a></li>
+                        <li><a href="/support">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Store</h4>
+                    <ul class="footer-links">
+                        <li><a href="/products">Browse Products</a></li>
+                        <li><a href="https://discord.gg/bluemoon" target="_blank">Discord Server</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 bluemoon.wtf. All rights reserved.</p>
+                    <div class="footer-badges">
+                        <span class="badge">Secure</span>
+                        <span class="badge">Verified</span>
+                        <span class="badge">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div id="cart-overlay" class="cart-overlay"></div>
+        <div class="cart-content-wrapper">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button id="close-cart" class="cart-close-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="cart-empty" class="cart-empty" style="display: none;">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <p>Your cart is empty</p>
+                <a href="/products" class="btn btn-primary">Browse Products</a>
+            </div>
+            <div id="cart-content" class="cart-content">
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-coupon-section">
+                    <div id="cart-coupon-form" class="cart-coupon-form">
+                        <input id="cart-coupon-input" type="text" class="cart-coupon-input" placeholder="Coupon code" autocomplete="off">
+                        <button id="cart-apply-coupon" type="button" class="btn btn-secondary cart-coupon-btn">Apply</button>
+                    </div>
+                    <div id="cart-coupon-msg" class="cart-coupon-msg"></div>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total-section">
+                        <div id="cart-discount-row" class="cart-total-row cart-discount-row" style="display:none;">
+                            <span class="cart-total-label">Discount:</span>
+                            <span id="cart-discount" class="cart-discount-amount">-$0.00</span>
+                        </div>
+                        <div class="cart-total-row">
+                            <span class="cart-total-label">Total:</span>
+                            <span id="cart-total" class="cart-total-amount">$0.00</span>
+                        </div>
+                    </div>
+                    <button id="cart-checkout" class="btn btn-primary btn-checkout">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="disclaimer.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

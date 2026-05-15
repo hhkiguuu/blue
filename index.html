@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bluemoon.wtf | Premium Game Store</title>
+    <meta name="description" content="bluemoon.wtf - Premium game tools with clear plans and active support.">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-cms-extra.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #add8e6 !important;
+        --primary-dark: #87cefa !important;
+        --primary-light: #e0ffff !important;
+        --primary-alpha: rgba(173, 216, 230, 0.2) !important;
+        --text-primary: #add8e6 !important;
+        --bg-color: #0d1117 !important; /* Kept dark for contrast if needed, but primary is blue */
+        --card-bg: #161b22 !important;
+    }
+    .text-primary, .hs-line-red { color: #add8e6 !important; }
+    .btn-primary { background: #add8e6 !important; color: #000 !important; }
+    .btn-primary:hover { background: #87cefa !important; }
+    .hs-line-outline { -webkit-text-stroke: 1px #add8e6 !important; color: transparent !important; }
+    .fl-num { color: rgba(173, 216, 230, 0.3) !important; }
+</style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div id="cursor"></div>
+    <div id="cursor-blur"></div>
+
+    <!-- Navigation -->
+    <header class="fade-in visible">
+        <nav class="navbar glass-panel">
+            <a href="/" class="logo">
+                <img src="assets/logo.png" alt="bluemoon.wtf Logo" class="logo-image">
+            </a>
+
+            <div class="nav-links">
+                <a href="/" class="active"><i class="fas fa-house"></i> Home</a>
+                <a href="/products"><i class="fas fa-microchip"></i> Products</a>
+                <a href="/status"><i class="fas fa-circle-check"></i> Status</a>
+                <a href="/reviews"><i class="fas fa-thumbs-up"></i> Reviews</a>
+                <a href="/support"><i class="fas fa-comments"></i> Support</a>
+                <a href="https://bluemoonauth.wtf/" target="_blank" class="client-panel-btn">CLIENT PANEL <i class="fas fa-arrow-right arrow"></i></a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="https://discord.gg/bluemoon" target="_blank" class="icon-btn" title="Discord">
+                    <i class="fab fa-discord" style="font-size: 18px;"></i>
+                </a>
+                <div class="icon-btn" id="cart-icon" style="position: relative; cursor: pointer;" title="Cart">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">local_mall</span>
+                    <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+                </div>
+                <button class="hamburger-menu icon-btn" id="hamburger-menu" aria-label="Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-content">
+                <a href="/" class="mobile-menu-link"><i class="fas fa-house"></i> Home</a>
+                <a href="/products" class="mobile-menu-link"><i class="fas fa-microchip"></i> Products</a>
+                <a href="/status" class="mobile-menu-link"><i class="fas fa-circle-check"></i> Status</a>
+                <a href="/reviews" class="mobile-menu-link"><i class="fas fa-thumbs-up"></i> Reviews</a>
+                <a href="/support" class="mobile-menu-link"><i class="fas fa-comments"></i> Support</a>
+                <a href="https://bluemoonauth.wtf/" target="_blank" class="mobile-menu-link client-panel-btn">CLIENT PANEL <i class="fas fa-arrow-right arrow"></i></a>
+                <a href="https://discord.gg/bluemoon" target="_blank" class="mobile-menu-link mobile-menu-discord">
+                    <i class="fab fa-discord"></i>
+                    <span>Discord Server</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO ======================== -->
+    <section class="hero-split-section">
+        <div class="hero-split-inner">
+            <div class="hs-left fade-in visible">
+                <div class="hs-eyebrow">
+                    <span class="hs-eyebrow-dot"></span>
+                    PREMIUM GAME STORE
+                </div>
+                <h1 class="hs-heading">
+                    <span class="hs-line">Premium Tools</span>
+                    <span class="hs-line hs-line-red">For Popular</span>
+                    <span class="hs-line">Games. Always</span>
+                    <span class="hs-line hs-line-outline">Reliable.</span>
+                </h1>
+                <p class="hs-desc">Shop premium game tools with daily, weekly, monthly, and lifetime plans. Fast checkout and real support when you need help.</p>
+                <div class="hs-actions">
+                    <a href="/products" class="btn btn-primary"><i class="fas fa-crosshairs"></i>&nbsp; Shop Products</a>
+                    <a href="https://discord.gg/bluemoon" target="_blank" class="hs-discord-link"><i class="fab fa-discord"></i> Discord</a>
+                </div>
+                <div class="hs-inline-stats">
+                    <div class="hs-stat"><span class="hs-stat-val">Verified</span><span class="hs-stat-lbl">Builds</span></div>
+                    <div class="hs-stat-sep"></div>
+                    <div class="hs-stat"><span class="hs-stat-val">24/7</span><span class="hs-stat-lbl">Support</span></div>
+                    <div class="hs-stat-sep"></div>
+                    <div class="hs-stat"><span class="hs-stat-val">Trusted</span><span class="hs-stat-lbl">Buyers</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== MARQUEE TICKER ======================== -->
+    <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span><i class="fas fa-shield-halved"></i> Verified Releases</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-rotate"></i> Fast Updates After Patches</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-comments"></i> Setup Help On Discord</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-users"></i> Trusted By Active Players</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-star"></i> Simple Plan Pricing</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-crosshairs"></i> Fortnite / CoD / More</span>
+                <span class="marquee-sep">//</span>
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                <span><i class="fas fa-shield-halved"></i> Verified Releases</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-rotate"></i> Fast Updates After Patches</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-comments"></i> Setup Help On Discord</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-users"></i> Trusted By Active Players</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-star"></i> Simple Plan Pricing</span>
+                <span class="marquee-sep">//</span>
+                <span><i class="fas fa-crosshairs"></i> Fortnite / CoD / More</span>
+                <span class="marquee-sep">//</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== CATEGORIES ======================== -->
+    <section class="categories-home" id="products">
+        <div class="container">
+            <div class="categories-home-header fade-in">
+                <p class="fl-eyebrow">Store Categories</p>
+                <h2>Pick your <span class="text-primary">game.</span></h2>
+                <p>Choose a category to see all products and plans available right now.</p>
+            </div>
+            <div class="home-categories-grid" id="home-categories-grid"></div>
+        </div>
+    </section>
+
+    <!-- ======================== FEATURES ======================== -->
+    <section class="fl-section">
+        <div class="container">
+            <div class="fl-header fade-in">
+                <p class="fl-eyebrow">Why Buy Here</p>
+                <h2>Simple, fast, and built for <span class="text-primary">gamers.</span></h2>
+            </div>
+            <div class="fl-grid">
+                <div class="fl-item fade-in"><span class="fl-num">01</span><div class="fl-body"><h3>Quality Focus</h3><p>Products listed are maintained for stability and reliability.</p></div></div>
+                <div class="fl-item fade-in"><span class="fl-num">02</span><div class="fl-body"><h3>Plan Options</h3><p>Daily, weekly, monthly, lifetime, and custom variants in one listing.</p></div></div>
+                <div class="fl-item fade-in"><span class="fl-num">03</span><div class="fl-body"><h3>Fast Checkout</h3><p>Card payments through Stripe with a quick purchase flow.</p></div></div>
+                <div class="fl-item fade-in"><span class="fl-num">04</span><div class="fl-body"><h3>Quick Processing</h3><p>Orders are handled fast so customers can get started.</p></div></div>
+                <div class="fl-item fade-in"><span class="fl-num">05</span><div class="fl-body"><h3>Discord Handoff</h3><p>After you pay, our team meets you on Discord with your key, files, and setup help.</p></div></div>
+                <div class="fl-item fade-in"><span class="fl-num">06</span><div class="fl-body"><h3>Real Support</h3><p>Discord help for setup, billing, and troubleshooting.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FLOW ======================== -->
+    <section class="tl-section">
+        <div class="tl-inner container">
+            <div class="tl-header fade-in">
+                <p class="fl-eyebrow">How It Works</p>
+                <h2>From product pick to<br><span class="text-primary">completed order.</span></h2>
+                <p class="tl-sub">Quick process with no extra steps.</p>
+            </div>
+            <div class="tl-timeline">
+                <div class="tl-line"></div>
+                <div class="tl-item fade-in"><div class="tl-dot"><span>01</span></div><div class="tl-content"><h3>Choose Product</h3><p>Open a game/category and pick the product you want.</p></div></div>
+                <div class="tl-item fade-in"><div class="tl-dot"><span>02</span></div><div class="tl-content"><h3>Pick Plan</h3><p>Select your preferred duration or package variant.</p></div></div>
+                <div class="tl-item fade-in"><div class="tl-dot"><span>03</span></div><div class="tl-content"><h3>Checkout</h3><p>Pay securely with Stripe in a few clicks.</p></div></div>
+                <div class="tl-item fade-in"><div class="tl-dot tl-dot-last"><span>04</span></div><div class="tl-content"><h3>Get Your Access</h3><p>We fulfill your order on Discord—your license, loader, and instructions arrive without unnecessary delays.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-brand">
+                        <img src="assets/logo.png" alt="bluemoon.wtf" class="footer-logo">
+                    </div>
+                    <p class="footer-description">Premium game store with fast checkout, clear plans, and active support.</p>
+                    <div class="footer-social">
+                        <a href="https://discord.gg/bluemoon" target="_blank" class="social-link" aria-label="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/products">Products</a></li>
+                        <li><a href="/status">Status</a></li>
+                        <li><a href="/reviews">Reviews</a></li>
+                        <li><a href="/support">Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Store</h4>
+                    <ul class="footer-links">
+                        <li><a href="/products">Browse Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://discord.gg/bluemoon" target="_blank">Discord Server</a></li>
+                        <li><a href="/support">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>© 2026 bluemoon.wtf. All rights reserved.</p>
+                    <div class="footer-badges">
+                        <span class="badge">Secure</span>
+                        <span class="badge">Verified</span>
+                        <span class="badge">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div id="cart-overlay" class="cart-overlay"></div>
+        <div class="cart-content-wrapper">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button id="close-cart" class="cart-close-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="cart-empty" class="cart-empty" style="display: none;">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <p>Your cart is empty</p>
+                <a href="/products" class="btn btn-primary">Browse Products</a>
+            </div>
+            <div id="cart-content" class="cart-content">
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-coupon-section">
+                    <div id="cart-coupon-form" class="cart-coupon-form">
+                        <input id="cart-coupon-input" type="text" class="cart-coupon-input" placeholder="Coupon code" autocomplete="off">
+                        <button id="cart-apply-coupon" type="button" class="btn btn-secondary cart-coupon-btn">Apply</button>
+                    </div>
+                    <div id="cart-coupon-msg" class="cart-coupon-msg"></div>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total-section">
+                        <div id="cart-discount-row" class="cart-total-row cart-discount-row" style="display:none;">
+                            <span class="cart-total-label">Discount:</span>
+                            <span id="cart-discount" class="cart-discount-amount">-$0.00</span>
+                        </div>
+                        <div class="cart-total-row">
+                            <span class="cart-total-label">Total:</span>
+                            <span id="cart-total" class="cart-total-amount">$0.00</span>
+                        </div>
+                    </div>
+                    <button id="cart-checkout" class="btn btn-primary btn-checkout">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>try{Object.defineProperty(navigator,'locks',{value:undefined,configurable:true,writable:true})}catch(e){}</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="disclaimer.js"></script>
+    <script src="catalog.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
